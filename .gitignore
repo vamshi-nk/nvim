@@ -1,0 +1,23 @@
+# LazyVim
+tt.*
+.tests
+doc/tags
+debug
+.repro
+foo.*
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.swp
+*.swo
+*~
+
+# Local secrets
+.env
+.env.*
+!.env.example
