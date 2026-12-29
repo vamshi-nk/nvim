@@ -1,37 +1,67 @@
+-- Pure black and white monochrome theme
+
+local function apply_monochrome()
+  vim.o.background = "dark"
+
+  -- Make every highlight group monochrome
+  for _, group in ipairs(vim.fn.getcompletion("", "highlight")) do
+    vim.api.nvim_set_hl(0, group, {
+      fg = "#ffffff",
+      bg = "#000000",
+      bold = false,
+      italic = false,
+      underline = false,
+      undercurl = false,
+      strikethrough = false,
+      reverse = false,
+    })
+  end
+
+  -- Editor background
+  vim.api.nvim_set_hl(0, "Normal", {
+    fg = "#ffffff",
+    bg = "#000000",
+  })
+
+  -- Cursor line
+  vim.api.nvim_set_hl(0, "CursorLine", {
+    bg = "#080808",
+  })
+
+  -- Line numbers
+  vim.api.nvim_set_hl(0, "LineNr", {
+    fg = "#777777",
+    bg = "#000000",
+  })
+
+  vim.api.nvim_set_hl(0, "CursorLineNr", {
+    fg = "#ffffff",
+    bg = "#000000",
+  })
+
+  -- Window separators
+  vim.api.nvim_set_hl(0, "WinSeparator", {
+    fg = "#222222",
+    bg = "#000000",
+  })
+
+  -- Floating windows
+  vim.api.nvim_set_hl(0, "NormalFloat", {
+    fg = "#ffffff",
+    bg = "#000000",
+  })
+end
+
+-- Reapply after a colorscheme loads
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = apply_monochrome,
+})
+
 return {
-  {
-    "nvim-mini/mini.base16",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("mini.base16").setup({
-        palette = {
-          base00 = "#000000",
-          base01 = "#111111",
-          base02 = "#222222",
-          base03 = "#555555",
-          base04 = "#aaaaaa",
-          base05 = "#dddddd",
-          base06 = "#eeeeee",
-          base07 = "#ffffff",
-
-          base08 = "#ff3333",
-          base09 = "#ff9955",
-          base0A = "#ffd75f",
-          base0B = "#00d000",
-          base0C = "#00bfff",
-          base0D = "#008fff",
-          base0E = "#ff00ff",
-          base0F = "#aaaaaa",
-        },
-      })
-    end,
-  },
-
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "minibase16",
+      colorscheme = "default",
     },
   },
 }
