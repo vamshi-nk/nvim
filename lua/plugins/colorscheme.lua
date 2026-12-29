@@ -1,16 +1,15 @@
 return {
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "tahadx/noir.nvim",
     priority = 1000,
     opts = {
-      flavour = "frappe",
+      variant = "pure_black", -- Sets the background to #000000
     },
   },
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      colorscheme = "noir",
     },
   },
 }
